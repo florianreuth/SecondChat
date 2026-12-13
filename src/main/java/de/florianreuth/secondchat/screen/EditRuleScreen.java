@@ -140,8 +140,8 @@ public final class EditRuleScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         final int centerX = this.width / 2;
         final int labelX = centerX - FIELD_WIDTH / 2;

@@ -31,7 +31,6 @@ import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.NonNull;
@@ -224,8 +223,8 @@ public final class EditChatScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         final int centerX = this.width / 2;
 
@@ -247,7 +246,7 @@ public final class EditChatScreen extends Screen {
         private final Component label;
 
         PercentSlider(final int x, final int y, final int width, final Component label, final int initialPercentage) {
-            super(x, y, width, DEFAULT_HEIGHT, Component.empty(), Mth.clamp(initialPercentage / 100.0, 0.0, 1.0));
+            super(x, y, width, DEFAULT_HEIGHT, Component.empty(), Math.clamp(initialPercentage / 100.0, 0.0, 1.0));
             this.label = label;
             this.updateMessage();
         }
@@ -310,7 +309,7 @@ public final class EditChatScreen extends Screen {
         }
 
         @Override
-        public void extractContent(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final boolean hovered, final float a) {
+        public void extractContent(final GuiGraphicsExtractor graphics, final boolean hovered) {
             final Matrix3x2fStack pose = graphics.pose();
             final int contentWidth = this.getContentWidth();
             final int contentHeight = this.getContentHeight();

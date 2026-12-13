@@ -109,8 +109,8 @@ public final class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         final Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
@@ -158,7 +158,7 @@ public final class ConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final boolean hovered, final float a) {
+        public void extractContent(final GuiGraphicsExtractor graphics, final boolean hovered) {
             final Matrix3x2fStack pose = graphics.pose();
             final int height = this.getContentHeight();
             final int lineHeight = ConfigScreen.this.font.lineHeight;

@@ -80,7 +80,7 @@ public abstract class MixinChatScreen extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    public void decideFocusedChat(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    public void decideFocusedChat(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         this.secondChat$focusedConfig = null;
 
         for (final ChatConfig config : SecondChat.instance().chatConfigs()) {
@@ -93,10 +93,10 @@ public abstract class MixinChatScreen extends Screen {
             final Matrix3x2fStack pose = graphics.pose();
             pose.pushMatrix();
             pose.translate(translateX, translateY);
-            config.chatComponent().extractRenderState(graphics, this.font, this.minecraft.gui.hud.getGuiTicks(), mouseX, mouseY, this.displayMode, this.insertionClickMode());
+            config.chatComponent().extractRenderState(graphics, this.font, this.minecraft.gui.hud.getGuiTicks(), this.displayMode, this.insertionClickMode());
             pose.popMatrix();
 
-            if (this.secondChat$isMouseOver(config, mouseX, mouseY)) {
+            if (this.secondChat$isMouseOver(config, graphics.mouseX(), graphics.mouseY())) {
                 this.secondChat$focusedConfig = config;
             }
         }

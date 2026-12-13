@@ -20,7 +20,6 @@ package de.florianreuth.secondchat.injection.mixin;
 
 import de.florianreuth.secondchat.SecondChat;
 import de.florianreuth.secondchat.filter.ChatConfig;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -44,7 +43,7 @@ public abstract class MixinHud {
     private ChatComponent chat;
 
     @Shadow
-    protected abstract void extractChat(final GuiGraphicsExtractor graphics, final DeltaTracker deltaTracker);
+    protected abstract void extractChat(final GuiGraphicsExtractor graphics);
 
     @Unique
     private ChatComponent secondChat$currentChat;
@@ -56,8 +55,8 @@ public abstract class MixinHud {
         }
     }
 
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractChat(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
-    private void renderSecondChats(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractChat(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+    private void renderSecondChats(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         for (final ChatConfig config : SecondChat.instance().chatConfigs()) {
             config.ensureInitialized(Minecraft.getInstance());
 
@@ -68,7 +67,7 @@ public abstract class MixinHud {
             final int tx = (int) ((config.x() / 100.0f) * Math.max(0, graphics.guiWidth() - chatWidth));
             final int ty = (int) ((config.y() - 100) / 100.0f * graphics.guiHeight());
             pose.translate(tx, ty);
-            this.extractChat(graphics, deltaTracker);
+            this.extractChat(graphics);
             pose.popMatrix();
         }
         this.secondChat$currentChat = null;
